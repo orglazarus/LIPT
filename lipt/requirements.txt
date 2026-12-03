@@ -1,0 +1,5 @@
+aioquic==1.9.2
+cryptography==50.0.2
+pyOpenSSL==26.4.0
+service-identity==26.1.0
+h2==4.4.1

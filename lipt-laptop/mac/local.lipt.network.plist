@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>Label</key><string>local.lipt.network</string>
+    <key>ProgramArguments</key>
+    <array><string>/Library/Application Support/LIPT/Runtime/lipt-network</string><string>--launchd</string></array>
+    <key>Sockets</key><dict>
+        <key>Listener</key><dict>
+            <key>SockPathName</key><string>/private/var/run/local.lipt.network.sock</string>
+            <key>SockType</key><string>stream</string>
+            <key>SockPathMode</key><integer>438</integer>
+        </dict>
+    </dict>
+</dict></plist>

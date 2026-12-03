@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: MPL-2.0
+set -eu
+[ "$3" = / ] || { echo "LIPT requires the currently booted volume." >&2; exit 1; }
+if [ -e /var/run/lipt-personal.lock ] && /usr/sbin/lsof -t /var/run/lipt-personal.lock >/dev/null 2>&1; then
+    echo "Disconnect LIPT before updating its network service." >&2
+    exit 1
+fi

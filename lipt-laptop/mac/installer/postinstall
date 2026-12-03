@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-License-Identifier: MPL-2.0
+set -eu
+plist=/Library/LaunchDaemons/local.lipt.network.plist
+runtime="/Library/Application Support/LIPT/Runtime"
+if [ ! -f "$runtime/owner.uid" ]; then
+    uid=$(/usr/bin/stat -f '%u' /dev/console)
+    case "$uid" in ''|0|*[!0-9]*) echo "Install from the VPN owner's login session." >&2; exit 1 ;; esac
+    file=$(/usr/bin/mktemp "$runtime/owner.uid.XXXXXXXX")
+    printf '%s\n' "$uid" > "$file"
+    /bin/mv -f "$file" "$runtime/owner.uid"
+fi
+if /bin/launchctl print system/local.lipt.network >/dev/null 2>&1; then
+    /bin/launchctl bootout system/local.lipt.network
+fi
+/bin/launchctl bootstrap system "$plist"

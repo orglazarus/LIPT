@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: MPL-2.0
+plugins { id 'com.android.application' version '8.13.2' }
+android {
+    namespace 'local.lipt.mobile'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'local.lipt.mobile'
+        minSdk 30
+        targetSdk 35
+        versionCode 3
+        versionName '0.7.0-rc2'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes { debug { signingConfig null } }
+}
